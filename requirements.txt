@@ -1,0 +1,17 @@
+# Dependências específicas deste diretório (streaming/tempo real).
+# O pipeline de detecção+OCR em si vem de ../PL_placas_ocr/requirements.txt
+# (ultralytics, fast-plate-ocr, easyocr, opencv-contrib-python, torch...) —
+# instale os dois arquivos, nessa ordem, ver README.md.
+
+fastrtc          # WebRTC handler (modo SOURCE=webrtc)
+fastapi
+uvicorn[standard]
+pydantic
+numpy
+requests         # usado só no __main__ de teste de inference.py
+
+# NÃO instale opencv-python/opencv-python-headless aqui: a captura local
+# (modo SOURCE=ipcam) usa o mesmo cv2 já trazido por
+# ../PL_placas_ocr/requirements.txt (opencv-contrib-python) — instalar mais
+# de um pacote opencv-* ao mesmo tempo quebra o dnn_superres (ver nota em
+# PL_placas_ocr/README.md).
